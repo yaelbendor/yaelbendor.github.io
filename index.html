@@ -489,12 +489,11 @@ const IS_AI = !IS3D && /(^|[?&])ai\b/i.test(location.search.slice(1));  // the A
 if(IS_AI && history.replaceState) history.replaceState(null, "", "/ai" + location.hash);
 if(IS_AI){ const cv=document.getElementById("cvLink"); if(cv) cv.href="Yael_Ben-Dor_AI_Resume.pdf?v=20261201e"; }
 const IS_MOTION = !IS3D && !IS_AI && /(^|[?&])motion\b/i.test(location.search.slice(1));  // the motion design site at /motion
-if(IS_MOTION){ const cv=document.getElementById("cvLink"); if(cv) cv.href="Yael_Ben-Dor_Motion_Resume.pdf?v=20261201"; }
 if(IS_MOTION && history.replaceState) history.replaceState(null, "", "/motion" + location.hash);
 if(IS3D) document.title="Yael Ben-Dor 3D"; else if(IS_AI) document.title="Yael Ben-Dor AI"; else if(IS_MOTION) document.title="Yael Ben-Dor Motion";  // tab name per site
 if(IS_MOTION){
   const q=(sel)=>document.querySelector(sel);
-  if(q(".hero-content .label")) q(".hero-content .label").textContent="Motion Design · AI Video · Video Editing · 3D Art";
+  if(q(".hero-content .label")) q(".hero-content .label").textContent="Motion Design · AI Video · Video Editing";
   if(q("#top h1")) q("#top h1").innerHTML="Yael Ben-Dor<em>Motion designer, AI video specialist &amp; video editor</em>";
   if(q(".hero-content > p")) q(".hero-content > p").textContent="I make motion graphics and animated ads for social media, using After Effects and AI tools.";
   if(q("#top .btn.solid")) q("#top .btn.solid").setAttribute("href","#motion");
@@ -725,8 +724,11 @@ function groupsOf(sec){
 /* section order: video work first; add ?3d to the link to put 3D Art first */
 const SECTION_ORDER = IS3D ? ["three-d","illustration","ai","motion"]
                     : IS_AI ? ["ai","editing","motion"]
-                    : IS_MOTION ? ["motion","ai","editing","three-d"]
+                    : IS_MOTION ? ["motion","ai","editing"]
                     : ["ai","editing","motion","three-d"];   // main site: no Illustration
+/* /motion: the 3D Mini Printer Ad moves into Motion (3rd, by date), marked as 3D; the 3D section itself is left out */
+if(IS_MOTION){ const td=SECTIONS.find(x=>x.id==="three-d"), mo=SECTIONS.find(x=>x.id==="motion"); const pr=td && td.projects.find(p=>p.title==="Mini Printer Ad");
+  if(pr && mo){ mo.projects.splice(2,0,Object.assign({},pr,{tags:["3D animation"]})); mo.text="Motion graphics and animated ads, including 3D."; } }
 for(let i=SECTIONS.length-1;i>=0;i--) if(!SECTION_ORDER.includes(SECTIONS[i].id)) SECTIONS.splice(i,1);
 const SITE = IS3D ? "3d" : IS_AI ? "ai" : IS_MOTION ? "motion" : "main";
 SECTIONS.forEach(sec=>{ sec.projects=sec.projects.filter(p=>(!p.sites || p.sites.includes(SITE)) && !(p.hideOn==="ai" && IS_AI)); });  // sites:[...] = only on those sites; hideOn:"ai" = not on /ai
