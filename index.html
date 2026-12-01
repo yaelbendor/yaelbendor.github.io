@@ -488,7 +488,18 @@ if(IS3D && history.replaceState) history.replaceState(null, "", "/3d" + location
 const IS_AI = !IS3D && /(^|[?&])ai\b/i.test(location.search.slice(1));  // the AI / video editing / motion site at /ai
 if(IS_AI && history.replaceState) history.replaceState(null, "", "/ai" + location.hash);
 if(IS_AI){ const cv=document.getElementById("cvLink"); if(cv) cv.href="Yael_Ben-Dor_AI_Resume.pdf?v=20261201e"; }
-if(IS3D) document.title="Yael Ben-Dor 3D"; else if(IS_AI) document.title="Yael Ben-Dor AI";  // tab name per site
+const IS_MOTION = !IS3D && !IS_AI && /(^|[?&])motion\b/i.test(location.search.slice(1));  // the motion design site at /motion
+if(IS_MOTION && history.replaceState) history.replaceState(null, "", "/motion" + location.hash);
+if(IS3D) document.title="Yael Ben-Dor 3D"; else if(IS_AI) document.title="Yael Ben-Dor AI"; else if(IS_MOTION) document.title="Yael Ben-Dor Motion";  // tab name per site
+if(IS_MOTION){
+  const q=(sel)=>document.querySelector(sel);
+  if(q(".hero-content .label")) q(".hero-content .label").textContent="Motion Design · AI Video · Video Editing · 3D Art";
+  if(q("#top h1")) q("#top h1").innerHTML="Yael Ben-Dor<em>Motion designer, AI video specialist &amp; video editor</em>";
+  if(q(".hero-content > p")) q(".hero-content > p").textContent="I make motion graphics and animated ads for social media, using After Effects and AI tools.";
+  if(q("#top .btn.solid")) q("#top .btn.solid").setAttribute("href","#motion");
+  const ps=document.querySelectorAll("#about .about > div:last-child > p");
+  if(ps[0]) ps[0].textContent="I’m a motion designer with over five years of producing social media ads. Since 2025 at Particle I create animated and AI video ads.";
+}
 if(IS_AI){
   const q=(sel)=>document.querySelector(sel);
   if(q(".hero-content .label")) q(".hero-content .label").textContent="AI Video · Video Editing · Motion Design";
@@ -637,7 +648,7 @@ const SECTIONS = [
 
 const TOOLS = [["Maya","Modeling & rendering"],["Blender","Modeling & rendering"],["ZBrush","Sculpting"],["Substance Painter","Texturing"],
   ["Photoshop","Image editing"],["After Effects","Motion"],["Premiere Pro","Video Editing"],["Illustrator","Vector"]];
-if(IS_AI){ const ord=["After Effects","Premiere Pro","Photoshop","Illustrator","Maya","Blender","ZBrush","Substance Painter"]; TOOLS.sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0])); }  // /ai: Adobe row first, 3D row below
+if(IS_AI || IS_MOTION){ const ord=["After Effects","Premiere Pro","Photoshop","Illustrator","Maya","Blender","ZBrush","Substance Painter"]; TOOLS.sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0])); }  // /ai: Adobe row first, 3D row below
 const AI_TOOLS = ["Seedance", "Higgsfield", "GPT Image 2", "Nano Banana", "Veo3", "Kling", "Seedream", "Midjourney", "Gemini Omni Flash", "Runway", "Arcads", "ElevenLabs", "LTX", "Figma Weave", "Suno"];
 const EXPERIENCE = [
   ["2025 — now","Particle","Video Editor, AI Video Specialist & 3D Rendering"],
@@ -713,9 +724,10 @@ function groupsOf(sec){
 /* section order: video work first; add ?3d to the link to put 3D Art first */
 const SECTION_ORDER = IS3D ? ["three-d","illustration","ai","motion"]
                     : IS_AI ? ["ai","editing","motion"]
+                    : IS_MOTION ? ["motion","ai","editing","three-d"]
                     : ["ai","editing","motion","three-d"];   // main site: no Illustration
 for(let i=SECTIONS.length-1;i>=0;i--) if(!SECTION_ORDER.includes(SECTIONS[i].id)) SECTIONS.splice(i,1);
-const SITE = IS3D ? "3d" : IS_AI ? "ai" : "main";
+const SITE = IS3D ? "3d" : IS_AI ? "ai" : IS_MOTION ? "motion" : "main";
 SECTIONS.forEach(sec=>{ sec.projects=sec.projects.filter(p=>(!p.sites || p.sites.includes(SITE)) && !(p.hideOn==="ai" && IS_AI)); });  // sites:[...] = only on those sites; hideOn:"ai" = not on /ai
 { const nl=document.getElementById("navLinks"); nl.querySelectorAll('a[href^="#"]').forEach(a=>{ const id=a.getAttribute("href").slice(1); if(["ai","editing","motion","three-d","illustration"].includes(id) && !SECTION_ORDER.includes(id)) a.remove(); }); }
 SECTIONS.sort((a,b)=>SECTION_ORDER.indexOf(a.id)-SECTION_ORDER.indexOf(b.id));
