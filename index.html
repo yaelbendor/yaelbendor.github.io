@@ -489,6 +489,7 @@ const IS_AI = !IS3D && /(^|[?&])ai\b/i.test(location.search.slice(1));  // the A
 if(IS_AI && history.replaceState) history.replaceState(null, "", "/ai" + location.hash);
 if(IS_AI){ const cv=document.getElementById("cvLink"); if(cv) cv.href="Yael_Ben-Dor_AI_Resume.pdf?v=20261201e"; }
 const IS_MOTION = !IS3D && !IS_AI && /(^|[?&])motion\b/i.test(location.search.slice(1));  // the motion design site at /motion
+if(IS_MOTION){ const cv=document.getElementById("cvLink"); if(cv) cv.href="Yael_Ben-Dor_Motion_Resume.pdf?v=20261201"; }
 if(IS_MOTION && history.replaceState) history.replaceState(null, "", "/motion" + location.hash);
 if(IS3D) document.title="Yael Ben-Dor 3D"; else if(IS_AI) document.title="Yael Ben-Dor AI"; else if(IS_MOTION) document.title="Yael Ben-Dor Motion";  // tab name per site
 if(IS_MOTION){
