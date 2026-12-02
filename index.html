@@ -675,13 +675,17 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const THUMB_SIZES = { vertical:["oardefault","maxresdefault","sddefault","hqdefault"], wide:["maxresdefault","sddefault","hqdefault"] };
 function thumbImg(p, vertical){
   const style = `style="width:100%;height:100%;object-fit:cover"`;
-  if(p.thumb) return `<img class="ph" src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async" ${style} onerror="this.remove()">`;
+  if(p.thumb) return `<img class="ph" src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async" ${style} onerror="thumbRetry(this)">`;
   const id = ytId(p.video); if(!id) return "";
   const list = THUMB_SIZES[vertical?"vertical":"wide"];
   return `<img class="ph" data-id="${id}" data-list="${list}" data-k="0" src="https://i.ytimg.com/vi/${id}/${list[0]}.jpg" alt="" loading="lazy" decoding="async" ${style} onload="thumbOk(this)" onerror="thumbNext(this)">`;
 }
 function thumbNext(img){ const l=img.dataset.list.split(","), k=+img.dataset.k+1;
   if(k>=l.length){ img.remove(); return; } img.dataset.k=k; img.src=`https://i.ytimg.com/vi/${img.dataset.id}/${l[k]}.jpg`; }
+/* a thumbnail that fails to load (e.g. a mobile-data blip) is retried a few times before giving up */
+function thumbRetry(img){ const n=+(img.dataset.tries||0); if(n>=4){ img.remove(); return; } img.dataset.tries=n+1;
+  const base=img.getAttribute("src").replace(/([?&])r=\d+$/,"").replace(/[?&]$/,""); setTimeout(()=>{ img.src=base+(base.includes("?")?"&":"?")+"r="+(n+1); }, 600*(n+1)); }
+addEventListener("online",()=>{ document.querySelectorAll(".thumb img.ph").forEach(im=>{ if(!im.naturalWidth && im.complete){ im.dataset.tries=0; thumbRetry(im); } }); });
 function thumbOk(img){ if(img.naturalWidth<=120) thumbNext(img); } /* YouTube answers a missing size with a tiny grey image */
 function ph(seed, label){
   let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))>>>0;
