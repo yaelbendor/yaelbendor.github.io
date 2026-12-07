@@ -729,7 +729,7 @@ function groupsOf(sec){
 const SECTION_ORDER = IS3D ? ["three-d","illustration","ai","motion"]
                     : IS_AI ? ["ai","editing","motion"]
                     : IS_MOTION ? ["motion","ai","editing"]
-                    : ["ai","editing","motion","three-d"];   // main site: no Illustration
+                    : ["ai","motion","three-d","editing"];   // main site: no Illustration
 /* /motion: the 3D Mini Printer Ad moves into Motion (3rd, by date), marked as 3D; the 3D section itself is left out */
 if(IS_MOTION){ const td=SECTIONS.find(x=>x.id==="three-d"), mo=SECTIONS.find(x=>x.id==="motion"); const pr=td && td.projects.find(p=>p.title==="Mini Printer Ad");
   if(pr && mo){ mo.projects.splice(2,0,Object.assign({},pr,{tags:["3D animation"]})); mo.text="Motion graphics and animated ads, including 3D."; } }
