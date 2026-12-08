@@ -7,5 +7,5 @@
         : is("ai") ? "Yael_Ben-Dor_AI_Resume.pdf"
         : is("motion") ? "Yael_Ben-Dor_Motion_Resume.pdf" : null;
   var a=document.getElementById("cvLink");
-  if(a && f) a.href=f+"?v=20261201f";
+  if(a && f) a.href=f+"?v=20261208";
 })();
